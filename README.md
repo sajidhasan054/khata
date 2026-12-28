@@ -1,10 +1,12 @@
 # Khata
 
-**Make your own finance monitoring app with Claude.** Copy this, paste it into [Claude Code](https://claude.ai/code), and send it. Claude guides you through the rest.
+**Want your own finance monitoring app? Copy this link and paste it into [Claude Code](https://claude.ai/code):**
 
 ```
-Set up my own Khata from https://github.com/sajidhasan054/khata
+https://github.com/sajidhasan054/khata
 ```
+
+That's it. Claude guides you through making your own.
 
 Khata (খাতা, "ledger") is a private income and spending tracker for one household in Bangladesh. You get your own website and Android app, on your own free accounts, and only the people you invite can open them. You do not need to know how to code.
 
@@ -31,7 +33,7 @@ There is no AI inside the app. Claude only helps you set it up or change it.
 
 ## How the setup goes
 
-Paste the message at the top into [Claude Code](https://claude.ai/code). If it asks for a repository first, choose **No repository**. Claude reads the guide in this repository, asks before it creates anything, does what it can, and tells you what to press for the rest.
+Paste the link at the top into [Claude Code](https://claude.ai/code). If it asks for a repository first, choose **No repository**. Claude reads the guide in this repository, asks before it creates anything, does what it can, and tells you what to press for the rest.
 
 | Claude does | You do |
 |---|---|
