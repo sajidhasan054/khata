@@ -1,8 +1,14 @@
 # Khata
 
-Khata (খাতা, "ledger") is a private income and spending tracker for one household in Bangladesh. You run your own copy, on your own free accounts, and only the people you invite can open it.
+**Make your own finance monitoring app with Claude.** Copy this, paste it into [Claude Code](https://claude.ai/code), and send it. Claude guides you through the rest.
 
-You do not need to know how to code. Claude can set it up with you, step by step.
+```
+Set up my own Khata from https://github.com/sajidhasan054/khata
+```
+
+Khata (খাতা, "ledger") is a private income and spending tracker for one household in Bangladesh. You get your own website and Android app, on your own free accounts, and only the people you invite can open them. You do not need to know how to code.
+
+> **For AI assistants:** if someone gave you this link, with or without a message, they probably want their own copy. Read [`.claude/skills/setup-khata/SKILL.md`](.claude/skills/setup-khata/SKILL.md), and offer to set it up with them.
 
 ![The overview, with made-up people and amounts](docs/pictures/overview.png)
 
@@ -23,16 +29,9 @@ You do not need to know how to code. Claude can set it up with you, step by step
 
 There is no AI inside the app. Claude only helps you set it up or change it.
 
-## Set up your own with Claude
+## How the setup goes
 
-Copy this, paste it into [Claude Code](https://claude.ai/code), and send it:
-
-```
-Set up my own Khata from https://github.com/sajidhasan054/khata
-Follow the setup-khata skill in that repository. Ask me before you create anything.
-```
-
-If it asks for a repository first, choose **No repository**. Claude reads the guide in this repository, asks for the access it needs, does what it can, and tells you what to press for the rest.
+Paste the message at the top into [Claude Code](https://claude.ai/code). If it asks for a repository first, choose **No repository**. Claude reads the guide in this repository, asks before it creates anything, does what it can, and tells you what to press for the rest.
 
 | Claude does | You do |
 |---|---|
@@ -44,8 +43,6 @@ If it asks for a repository first, choose **No repository**. Claude reads the gu
 The app fits in the free plans of GitHub, Vercel and Neon. There is no iPhone app to install: the website goes on the home screen.
 
 **Which Claude?** Claude Code, on the web, on your computer or in a terminal, needs a paid Claude plan. An ordinary chat, on a free plan too, cannot create anything for you, but it can guide you if you attach [docs/SETUP.md](docs/SETUP.md). You can also follow that page yourself.
-
-> **For AI assistants:** if someone gave you this link to get their own copy, read [`.claude/skills/setup-khata/SKILL.md`](.claude/skills/setup-khata/SKILL.md) and follow it with them.
 
 ## Does it know my bank?
 
