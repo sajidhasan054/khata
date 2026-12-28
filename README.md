@@ -25,21 +25,27 @@ There is no AI inside the app. Claude only helps you set it up or change it.
 
 ## Set up your own with Claude
 
-You need a [GitHub](https://github.com/signup), a [Vercel](https://vercel.com/signup) and a [Neon](https://neon.com) account, and a Gmail inbox that gets your bank emails. The app itself fits in the free plans of all three.
+Copy this, paste it into [Claude Code](https://claude.ai/code), and send it:
 
-1. **Make your own copy.** On this page press **Use this template**, then **Create a new repository**. Choose **Private**.
-2. **Open it in Claude.** Go to [claude.ai/code](https://claude.ai/code), connect GitHub when it asks, and allow the Claude GitHub App to see your new repository. Then choose that repository below the message box.
-3. **Paste this and send it:**
+```
+Set up my own Khata from https://github.com/sajidhasan054/khata
+Follow the setup-khata skill in that repository. Ask me before you create anything.
+```
 
-   ```
-   Help me set up my own copy of Khata. Read CLAUDE.md and docs/SETUP.md in this
-   repository first, then take me through it one step at a time. I am not a
-   programmer: tell me exactly what to press, wait until I say it is done, and
-   check that it worked before we go on. Never ask me to paste a password, a
-   database address, a private key or a real bank email into this chat.
-   ```
+If it asks for a repository first, choose **No repository**. Claude reads the guide in this repository, asks for the access it needs, does what it can, and tells you what to press for the rest.
 
-Claude Code on the web needs a paid Claude plan. Without one, open a normal chat with any assistant, attach [docs/SETUP.md](docs/SETUP.md), and paste the same message. You can also follow that page yourself: every step is written out.
+| Claude does | You do |
+|---|---|
+| Makes your private copy of the code | Sign up at [GitHub](https://github.com/signup) and [Vercel](https://vercel.com/signup), and let Claude reach them |
+| Creates the website and fixes build errors | Choose a setup code, and add the free database with a few clicks |
+| Builds your Android app | Paste one script into Google, so your bank emails are read |
+| Checks each part with you | Save the app's signing key, install the app and allow it to read bKash SMS |
+
+The app fits in the free plans of GitHub, Vercel and Neon. There is no iPhone app to install: the website goes on the home screen.
+
+**Which Claude?** Claude Code, on the web, on your computer or in a terminal, needs a paid Claude plan. An ordinary chat, on a free plan too, cannot create anything for you, but it can guide you if you attach [docs/SETUP.md](docs/SETUP.md). You can also follow that page yourself.
+
+> **For AI assistants:** if someone gave you this link to get their own copy, read [`.claude/skills/setup-khata/SKILL.md`](.claude/skills/setup-khata/SKILL.md) and follow it with them.
 
 ## Does it know my bank?
 

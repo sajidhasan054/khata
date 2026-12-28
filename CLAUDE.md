@@ -4,14 +4,7 @@ A household's income and spending tracker. The person you are helping owns this 
 
 ## If they want to set it up
 
-Follow `docs/SETUP.md` in order, one part at a time.
-
-- Say exactly what to press, in plain words. Wait for them to say it is done, then check it yourself where you can.
-- If you have Vercel or Neon tools in this session, offer to do those parts, and say what you will create before you create it. Choose free plans only. If something would cost money, stop and ask.
-- Without those tools, or when a website is blocked for you, guide them through the clicks. Do not tell them something works unless you or they have seen it.
-- They type secrets themselves, straight into Vercel, Google or GitHub: the setup code, their password, `DATABASE_URL`, the Gmail script (it holds a key) and the Android signing key. Never ask for one in the chat, print one, or commit one.
-- Check early that their repository is private. If it is public, tell them how to change it before going on.
-- Screens on other websites change. If a button is not where the guide says, ask what they see.
+Use the `setup-khata` skill: read `.claude/skills/setup-khata/SKILL.md` and follow it, also when they only gave you the link. It says what you can do for them, what to ask permission for, and which secrets they must type themselves. `docs/SETUP.md` has the exact clicks.
 
 ## Rules for this repository
 
