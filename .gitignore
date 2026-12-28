@@ -1,0 +1,16 @@
+node_modules
+.next
+.data
+demo/dist
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+android/.gradle
+android/build
+android/app/build
+android-signing
+*.jks
+*.keystore
+*.apk
+.vercel

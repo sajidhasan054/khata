@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="cloth">#9e1b32</color>
+  <color name="thread">#f3d9b8</color>
+  <style name="App" parent="android:Theme.Material.NoActionBar"><item name="android:windowBackground">@color/cloth</item></style>
+  <style name="WidgetName"><item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item><item name="android:singleLine">true</item><item name="android:ellipsize">end</item><item name="android:textSize">13sp</item><item name="android:textColor">#ffffff</item></style>
+  <style name="WidgetSum"><item name="android:layout_width">match_parent</item><item name="android:layout_height">0dp</item><item name="android:layout_weight">1</item><item name="android:gravity">center_vertical</item><item name="android:maxLines">1</item><item name="android:autoSizeTextType">uniform</item><item name="android:autoSizeMinTextSize">14sp</item><item name="android:textStyle">bold</item><item name="android:textColor">#ffffff</item></style>
+</resources>

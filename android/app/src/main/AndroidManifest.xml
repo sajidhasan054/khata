@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.INTERNET" />
+  <!-- For bKash's messages only. See Sms.java. -->
+  <uses-permission android:name="android.permission.READ_SMS" />
+  <uses-permission android:name="android.permission.RECEIVE_SMS" />
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <uses-feature android:name="android.hardware.telephony" android:required="false" />
+  <application android:label="Khata" android:icon="@mipmap/icon" android:theme="@style/App" android:allowBackup="false"
+    android:dataExtractionRules="@xml/no_backup" android:usesCleartextTraffic="false">
+    <activity android:name=".Main" android:exported="true" android:launchMode="singleTask"
+      android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity>
+    <receiver android:name=".Sms$Arrived" android:exported="true" android:permission="android.permission.BROADCAST_SMS">
+      <intent-filter><action android:name="android.provider.Telephony.SMS_RECEIVED" /></intent-filter>
+    </receiver>
+    <receiver android:name=".Widget" android:exported="false" android:label="@string/widget_about">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget" />
+    </receiver>
+    <service android:name=".Widget$Fetch" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+    <service android:name=".Sms" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+  </application>
+</manifest>

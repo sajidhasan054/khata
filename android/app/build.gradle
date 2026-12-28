@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'app.khata'
+  compileSdk 36
+  defaultConfig { applicationId 'app.khata'; minSdk 26; targetSdk 36; versionCode((System.getenv('VERSION_CODE') ?: '1') as int); versionName '1.3'
+    // The address of your own site: gradle -Psite=https://your-site.vercel.app. Without it the app would have nothing to open.
+    resValue 'string', 'site', (project.findProperty('site') ?: 'https://set-your-site.invalid').replaceAll('/+$', '') }
+  buildFeatures { resValues true }
+  // The signing key is never kept in this repository. Without one the release file is left unsigned.
+  def key = System.getenv('KEYSTORE_FILE')
+  if (key) signingConfigs { own { storeFile file(key); storePassword System.getenv('KEYSTORE_PASSWORD'); keyAlias 'khata'; keyPassword System.getenv('KEYSTORE_PASSWORD') } }
+  buildTypes { release { minifyEnabled false; if (key) signingConfig signingConfigs.own } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

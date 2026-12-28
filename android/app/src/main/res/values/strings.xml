@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="widget_about">What you spent today and this month</string>
+  <string name="widget_today">Spent today</string>
+  <string name="widget_month">Spent this month</string>
+  <string name="widget_when">Updated %1$s</string>
+  <string name="widget_wait">Getting your totals</string>
+  <string name="widget_sign_in">Open Khata and sign in to see your spending here</string>
+  <string name="widget_add">Add an entry</string>
+</resources>
