@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loans, pace, places, returnsIn } from '@/lib/board';
 import { DEFAULT_ACCOUNTS, finds, LOAN_WORDS } from '@/lib/categories';
-import { summarize, unexplained } from '@/lib/ledger';
+import { cashBook, summarize, unexplained } from '@/lib/ledger';
 import { addEntry, applyChanges, edit, ingest, resolve } from '@/lib/service';
 import type { NewEntry, State } from '@/lib/types';
 
@@ -26,9 +26,10 @@ describe('loans', () => {
     s = write(s, { type: 'loan_in', amount: 7000, merchant: 'Salma', date: '2026-12-20' });
     expect(loans(s.txns).map((l) => [l.person, l.owed])).toEqual([['Karim', -90000], ['Rahim', 30000], ['Salma', 0]]);
   });
-  it('explain the cash and the card bill they came from', () => {
+  it('come off the cash in hand and explain the card bill they came from', () => {
     const cash = write(write(empty(), { type: 'cash_withdrawal', amount: 80000, merchant: '', date: '2026-12-09' }), { accountId: 'cash' });
-    expect(dec(cash)).toMatchObject({ spent: 30000, unexplained: 30000, lent: 50000 });
+    expect(dec(cash)).toMatchObject({ spent: 0, lent: 50000 });
+    expect(cashBook(cash.txns, '2026-12').inHand).toBe(30000);
     const card = write(write(empty(), { accountId: 'card', date: '2026-12-05' }), { type: 'card_payment', accountId: 'card', merchant: '', date: '2026-12-20' });
     expect(dec(card)).toMatchObject({ spent: 0, lent: 50000 });
   });
@@ -81,12 +82,12 @@ describe('overview figures', () => {
     return write(x, { date: '2026-12-08' });
   };
   it('the daily line ends at the same total as the month', () => {
-    const b = s(), cash = unexplained(b.txns, b.accounts);
-    const line = pace(b.txns, '2026-12', '2026-12-10', cash);
+    const b = s(), bills = unexplained(b.txns, b.accounts);
+    const line = pace(b.txns, '2026-12', '2026-12-10', bills);
     expect(line).toHaveLength(10);
     expect(line.at(-1)).toBe(dec(b).spent);
-    expect(pace(b.txns, '2026-12', '2026-12-10', cash, { memberId: 'b' }).at(-1)).toBe(5000);
-    expect(pace(b.txns, '2026-11', '2026-12-10', cash)).toHaveLength(30);
+    expect(pace(b.txns, '2026-12', '2026-12-10', bills, { memberId: 'b' }).at(-1)).toBe(5000);
+    expect(pace(b.txns, '2026-11', '2026-12-10', bills)).toHaveLength(30);
   });
   it('ranks places without loans, cash or empty names', () => {
     expect(places(s().txns, '2026-12')).toEqual([{ name: 'Demo Cafe', total: 35000, times: 2 }]);

@@ -25,7 +25,7 @@ Khata (খাতা, "ledger") is a private income and spending tracker for one 
 - **Reads your bank and shop emails** from Gmail and files them as spending, income or transfers. It never sees your Gmail password.
 - **Counts each payment once.** A Foodpanda receipt, the card alert for it and the card bill are one payment, not three. Anything it is unsure about waits for you to decide.
 - **Reads bKash messages**, through a small Android app or an iPhone shortcut, and bKash statements.
-- **Keeps cash honest.** A withdrawal counts as spending until you write down where it went.
+- **Keeps cash honest.** Taking out cash is not spending. It shows as Cash in hand, and counts when you write down what it paid for.
 - **Tracks investments and loans** apart from spending: FDR, DPS, Sanchayapatra, shares, funds, and money lent to people.
 - **Works on phones and computers**, and saves what you type when there is no signal.
 

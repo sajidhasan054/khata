@@ -144,6 +144,7 @@ export function AddForm({ state, api, run, add, setToast, today, statement }: Pr
             </>}
           </fieldset>
         )}
+        {type === 'cash_withdrawal' && <p className="hint">This goes to your cash in hand, not your spending. Add what you pay for with it under Spent, paid with Cash.</p>}
         <div className="pairs">
           <label><span>Date</span><input id="date" type="date" max={today} value={date} onChange={(e) => setDate(e.target.value || today)} /></label>
           <label><span>Note, if you want one</span><input id="note" value={note} maxLength={300} placeholder={investing ? 'Shares bought through my broker' : type === 'expense' ? 'Rickshaw to office' : ''} onChange={(e) => setNote(e.target.value)} /></label>

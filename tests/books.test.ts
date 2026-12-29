@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_ACCOUNTS } from '@/lib/categories';
-import { previous, summarize, UNEXPLAINED, unexplainedCash } from '@/lib/ledger';
+import { cashBook, previous, summarize } from '@/lib/ledger';
 import { parseMessage } from '@/lib/parse';
 import { addEntry, applyChanges, edit, editAccount, ingest, resolve } from '@/lib/service';
 import type { IncomingMessage, NewEntry, State, Txn } from '@/lib/types';
@@ -198,7 +198,8 @@ describe('shop receipts', () => {
     let s = send(empty(), msg('BDT 5,000.00 withdrawn from your A/C ***1234 at ATM on 10/12/2026.'));
     s = send(s, uber('300.00', 'Payment method: Cash'));
     s = send(s, shop('Foodi', 'Order receipt', 'Total Tk 700.00\nCash on delivery'));
-    expect(summarize(s.txns, '2026-12')).toMatchObject({ spent: 500000, unexplained: 400000 });
+    expect(summarize(s.txns, '2026-12')).toMatchObject({ spent: 100000 });
+    expect(cashBook(s.txns, '2026-12')).toEqual({ inHand: 400000, taken: 500000, received: 0, paid: 100000 });
   });
   it('drops a cancelled order', () => {
     let s = send(empty(), panda);
@@ -224,32 +225,40 @@ describe('shop receipts', () => {
 
 describe('cash', () => {
   const atm = msg('BDT 10,000.00 withdrawn from your A/C ***1234 at ATM on 28/11/2026.', { receivedAt: '2026-11-28T06:00:00Z' });
-  it('counts a withdrawal once, as it gets explained', () => {
+  const atm2 = msg('BDT 5,000.00 withdrawn from your A/C ***1234 at ATM on 04/12/2026.', { receivedAt: '2026-12-04T06:00:00Z' });
+  it('taken out is in hand, not spent', () => {
+    const s = send(empty(), atm);
+    expect(summarize(s.txns, '2026-11')).toMatchObject({ spent: 0 });
+    expect(summarize(s.txns, '2026-11').byCategory.size).toBe(0);
+    expect(cashBook(s.txns, '2026-12').inHand).toBe(1000000);
+  });
+  it('is spent when written down, in its own month and category', () => {
     let s = send(empty(), atm);
-    expect(spent(s, '2026-11')).toBe(10000);
     s = write(s, { amount: 600000, categoryId: 'staff', date: '2026-11-30' });
-    const m = summarize(s.txns, '2026-11');
-    expect(m.spent).toBe(1000000);
-    expect(m.byCategory.get('staff')).toBe(600000);
-    expect(m.byCategory.get(UNEXPLAINED)).toBe(400000);
-  });
-  it('moves spending to the month it really happened in, without changing the total', () => {
-    let s = send(empty(), atm);
     s = write(s, { amount: 300000, date: '2026-12-02' }, 'b');
-    expect([spent(s, '2026-11'), spent(s, '2026-12')]).toEqual([7000, 3000]);
+    expect([spent(s, '2026-11'), spent(s, '2026-12')]).toEqual([6000, 3000]);
+    expect(summarize(s.txns, '2026-11').byCategory).toEqual(new Map([['staff', 600000]]));
+    expect(['2026-10', '2026-11', '2026-12'].map((m) => cashBook(s.txns, m).inHand)).toEqual([0, 400000, 100000]);
   });
-  it('lets this month explain itself even when old cash was never explained', () => {
-    let s = send(empty(), atm);
-    s = send(s, msg('BDT 5,000.00 withdrawn from your A/C ***1234 at ATM on 04/12/2026.', { receivedAt: '2026-12-04T06:00:00Z' }));
+  it('carries over, and only cash moves it', () => {
+    let s = send(send(empty(), atm), atm2);
     s = write(s, { amount: 400000, date: '2026-12-05' });
-    expect(summarize(s.txns, '2026-12')).toMatchObject({ unexplained: 100000, spent: 500000 });
-    expect(spent(s, '2026-11')).toBe(10000);
+    s = write(s, { amount: 200000, date: '2026-12-05', accountId: null });
+    s = write(s, { amount: 50000, date: '2026-12-06', type: 'income', categoryId: 'income-other' });
+    s = write(s, { amount: 70000, date: '2026-12-07', type: 'loan_in', categoryId: null, merchant: 'Rahim' });
+    expect(cashBook(s.txns, '2026-12')).toEqual({ inHand: 1500000 - 400000 + 50000 + 70000, taken: 500000, received: 120000, paid: 400000 });
   });
-  it('counts cash spending beyond what was withdrawn', () => {
-    let s = send(empty(), atm);
-    s = write(s, { amount: 1200000, date: '2026-11-30' });
+  it('spent beyond what was taken out still counts, and does not eat the next withdrawal', () => {
+    let s = write(send(empty(), atm), { amount: 1200000, date: '2026-11-30' });
     expect(spent(s, '2026-11')).toBe(12000);
-    expect([...unexplainedCash(s.txns).values()]).toEqual([0]);
+    expect(cashBook(s.txns, '2026-12').inHand).toBe(0);
+    s = send(s, atm2);
+    expect(cashBook(s.txns, '2026-12').inHand).toBe(500000);
+  });
+  it('leaves out what is waiting or removed', () => {
+    let s = write(send(empty(), atm), { amount: 100000, date: '2026-11-30' });
+    s = applyChanges(s, edit(s, s.txns.find((t) => t.type === 'expense')!.id, { removed: true }));
+    expect(cashBook(s.txns, '2026-12').inHand).toBe(1000000);
   });
 });
 

@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_ACCOUNTS } from '@/lib/categories';
 import { gmailScript } from '@/lib/gmail-script';
-import { summarize } from '@/lib/ledger';
+import { cashBook, summarize } from '@/lib/ledger';
 import { parseMessage } from '@/lib/parse';
 import { trusted } from '@/lib/senders';
 import { applyChanges, edit, ingest } from '@/lib/service';
@@ -69,10 +69,11 @@ describe('City Bank', () => {
   it('reads again what an older reader skipped, but never what a person settled', () => {
     const m = withdrawal;
     const base = { id: 'm', memberId: 'a', externalId: m.externalId, source: 'email' as const, sender: CITY, subject: '', snippet: '', receivedAt: m.receivedAt, txnId: null };
-    expect(totals(add({ ...empty(), messages: [{ ...base, outcome: 'skipped' }] }, m))).toEqual([7500, 0]);
+    const inHand = (x: State) => cashBook(x.txns, '2026-12').inHand / 100;
+    expect(inHand(add({ ...empty(), messages: [{ ...base, outcome: 'skipped' }] }, m))).toBe(7500);
     const s = run(m);
     const off = applyChanges(s, edit(s, s.txns[0].id, { removed: true }));
-    expect(totals(add(off, m))).toEqual([0, 0]);
+    expect(inHand(add(off, m))).toBe(0);
   });
 });
 

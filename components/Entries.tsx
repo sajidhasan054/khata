@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react';
 import { monthOf } from '@/lib/dates';
 import { accountName, amountOf, dayLong, monthLong, taka, title, TYPE_NAME } from '@/lib/format';
-import { INVESTED, LOANS, UNEXPLAINED, UNEXPLAINED_CARD, UNSORTED } from '@/lib/ledger';
+import { INVESTED, LOANS, UNEXPLAINED_CARD, UNSORTED } from '@/lib/ledger';
 import type { Txn } from '@/lib/types';
 import type { EntryFilter, Shared } from './App';
 
-const REMOVED = 'removed-by-us';
+const REMOVED = 'removed-by-us', CASH = 'cash-moves';
 
 export function Entries({ state, filter, onEdit, cash }: Shared & { filter: EntryFilter; onEdit: (t: Txn) => void; cash: Map<string, number> }) {
   const [q, setQ] = useState('');
@@ -18,7 +18,7 @@ export function Entries({ state, filter, onEdit, cash }: Shared & { filter: Entr
     if (cat === REMOVED ? !t.gone : t.status === 'ignored') return false;
     if (month && monthOf(t.date) !== month) return false;
     if (cat === UNEXPLAINED_CARD) return t.type === 'card_payment' && (cash.get(t.id) ?? 0) > 0;
-    if (cat === UNEXPLAINED) return t.type === 'cash_withdrawal' && (cash.get(t.id) ?? 0) > 0;
+    if (cat === CASH) return t.type === 'cash_withdrawal' || t.accountId === 'cash';
     if (cat === INVESTED) { if (t.type !== 'investment') return false; }
     else if (cat === LOANS) { if (t.type !== 'loan_out' && t.type !== 'loan_in') return false; }
     else if (cat === UNSORTED) { if (t.categoryId || t.type !== 'expense') return false; }
@@ -34,7 +34,7 @@ export function Entries({ state, filter, onEdit, cash }: Shared & { filter: Entr
         <input id="q" type="search" aria-label="Search" placeholder="Search a shop, category, note or amount" value={q} onChange={(e) => setQ(e.target.value)} />
         <select id="f-month" aria-label="Month" value={month} onChange={(e) => setMonth(e.target.value)}><option value="">All months</option>{months.map((m) => <option key={m} value={m}>{monthLong(m)}</option>)}</select>
         <select id="f-cat" aria-label="Category" value={cat} onChange={(e) => setCat(e.target.value)}>
-          <option value="">All categories</option><option value={UNEXPLAINED}>Cash not explained yet</option><option value={UNEXPLAINED_CARD}>Card spending not explained yet</option><option value={UNSORTED}>Not sorted yet</option><option value={INVESTED}>Put into investments</option><option value={LOANS}>Loans</option><option value={REMOVED}>Removed</option>
+          <option value="">All categories</option><option value={CASH}>Cash in and out</option><option value={UNEXPLAINED_CARD}>Card spending not explained yet</option><option value={UNSORTED}>Not sorted yet</option><option value={INVESTED}>Put into investments</option><option value={LOANS}>Loans</option><option value={REMOVED}>Removed</option>
           {state.categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
         </select>
       </div>
@@ -46,11 +46,11 @@ export function Entries({ state, filter, onEdit, cash }: Shared & { filter: Entr
             {txns.map((t) => {
               const inward = t.type === 'income' || t.type === 'refund' || t.type === 'loan_in';
               const still = cash.get(t.id) ?? 0;
-              const what = t.type === 'cash_withdrawal' ? (still ? `Took out cash, ${taka(still)} not explained` : 'Took out cash, all explained') : t.type === 'card_payment' && still ? `Paid card bill, ${taka(still)} not explained` : t.categoryId ? state.categories.find((c) => c.id === t.categoryId)?.name : t.type === 'expense' || t.type === 'income' ? 'Not sorted yet' : TYPE_NAME[t.type];
+              const what = t.type === 'card_payment' && still ? `Paid card bill, ${taka(still)} not explained` : t.categoryId ? state.categories.find((c) => c.id === t.categoryId)?.name : t.type === 'expense' || t.type === 'income' ? 'Not sorted yet' : TYPE_NAME[t.type];
               return (
                 <li key={t.id}><button onClick={() => onEdit(t)}>
                   <span className="n"><b>{title(t, state.categories)}</b><small>{what}, {accountName(t.accountId, state.accounts)}, {state.members.find((m) => m.id === t.memberId)?.name}</small></span>
-                  <span className={`a${inward ? ' plus' : ''}`}>{inward ? '+' : ''}{amountOf(t)}{t.gone ? <small>Removed, not counted</small> : t.status === 'review' ? <small>Waiting</small> : t.type === 'loan_in' ? <small>Not income</small> : t.type === 'transfer' || t.type === 'investment' || t.type === 'loan_out' || (t.type === 'card_payment' && !still) ? <small>Not spending</small> : null}</span>
+                  <span className={`a${inward ? ' plus' : ''}`}>{inward ? '+' : ''}{amountOf(t)}{t.gone ? <small>Removed, not counted</small> : t.status === 'review' ? <small>Waiting</small> : t.type === 'loan_in' ? <small>Not income</small> : t.type === 'cash_withdrawal' || t.type === 'transfer' || t.type === 'investment' || t.type === 'loan_out' || (t.type === 'card_payment' && !still) ? <small>Not spending</small> : null}</span>
                 </button></li>
               );
             })}

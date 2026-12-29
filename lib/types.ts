@@ -3,7 +3,7 @@ export type TxnType =
   | 'expense'
   | 'refund' // money back: lowers spending in its category
   | 'income'
-  | 'cash_withdrawal' // bank -> shared cash
+  | 'cash_withdrawal' // bank -> shared cash in hand, not spending
   | 'card_payment' // paying the card bill: the purchases were already counted
   | 'transfer' // between the household's own accounts
   | 'investment' // put into shares, a fund or a deposit: still ours, so not spending
