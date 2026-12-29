@@ -58,6 +58,7 @@ main { padding: 28px clamp(16px, 4vw, 48px) 64px; width: 100%; max-width: 1180px
 .bar em, .key i { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); } .key { margin-top: 12px; font-size: 14px; color: var(--soft); } .key i { position: static; display: inline-block; height: 14px; vertical-align: -2px; margin-right: 6px; }
 
 .asks { border-radius: 0 0 0 3px; gap: 26px; padding-top: 10px; } .asks p { margin: 6px 0 14px; }
+.purse .big { font-size: 32px; margin: 0; } .purse dl { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin-top: 6px; } .purse dt { color: var(--soft); } .purse dd { text-align: right; font-weight: 600; }
 .trend { margin-top: 20px; } .trend header { display: flex; justify-content: space-between; align-items: center; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0 18px; } .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; } .legend output { margin-left: auto; font-weight: 600; }
 .c-in { background: var(--in); } .c-out { background: var(--out); }

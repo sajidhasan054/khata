@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_ACCOUNTS, DEFAULT_CATEGORIES, finds, INVEST_WORDS } from '@/lib/categories';
-import { summarize } from '@/lib/ledger';
+import { cashBook, summarize } from '@/lib/ledger';
 import { addEntry, applyChanges, edit, ingest, resolve } from '@/lib/service';
 import type { NewEntry, State } from '@/lib/types';
 
@@ -16,9 +16,10 @@ describe('money put into investments', () => {
     const s = write(write(empty(), {}), { type: 'expense', categoryId: 'eating', amount: 20000 });
     expect(dec(s)).toMatchObject({ spent: 20000, invested: 50000, income: 0 });
   });
-  it('explains the cash it was paid with', () => {
+  it('comes off the cash in hand it was paid with', () => {
     const s = write(write(empty(), { type: 'cash_withdrawal', amount: 80000, date: '2026-12-09' }), { accountId: 'cash' });
-    expect(dec(s)).toMatchObject({ spent: 30000, unexplained: 30000, invested: 50000 });
+    expect(dec(s)).toMatchObject({ spent: 0, invested: 50000 });
+    expect(cashBook(s.txns, '2026-12').inHand).toBe(30000);
   });
   it('explains the card bill it was paid with', () => {
     const s = write(write(empty(), { accountId: 'card', date: '2026-12-05' }), { type: 'card_payment', accountId: 'card', amount: 50000, date: '2026-12-20' });

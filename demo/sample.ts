@@ -33,8 +33,8 @@ export function sample(): State {
     on(day(1), (dt) => mail('rafi', day(1), `Your A/C ***1234 has been credited with BDT ${money(i > 5 ? 118000 : 126000)} being SALARY on ${dt}.`));
     on(day(2), (dt) => mail('nadia', day(2), `Your A/C ***5678 has been credited with BDT 84,000.00 being SALARY on ${dt}.`));
     on(day(3), (dt, t) => mail('rafi', day(3), `BDT 38,000.00 debited from your A/C ***1234 for HOUSE RENT on ${dt} ${t}.`));
-    on(day(4), (dt, t) => mail('rafi', day(4), `BDT 25,000.00 withdrawn from your A/C ***1234 at ATM Dhanmondi on ${dt} ${t}.`));
-    on(day(16), (dt, t) => mail('nadia', day(16), `BDT 15,000.00 withdrawn from your A/C ***5678 at ATM Banani on ${dt} ${t}.`));
+    on(day(4), (dt, t) => mail('rafi', day(4), `BDT 18,000.00 withdrawn from your A/C ***1234 at ATM Dhanmondi on ${dt} ${t}.`));
+    on(day(16), (dt, t) => mail('nadia', day(16), `BDT 10,000.00 withdrawn from your A/C ***5678 at ATM Banani on ${dt} ${t}.`));
     on(day(12), (dt) => mail('rafi', day(12), `We have received your credit card payment of BDT ${money(near(30000, 0.2, 500))} for card ****8876 on ${dt}.`));
     on(day(20), (dt, t) => mail('rafi', day(20), `Send Money Tk 5,000.00 to 01800000000 successful. TrxID DMSEND${i}77 at ${dt} ${t}`, 'bKash <alerts@bkash.example>', ''));
     on(day(20), (dt, t) => mail('nadia', day(20), `You have received Tk 5,000.00 from 01700000000. TrxID DMSEND${i}77 at ${dt} ${t}`, 'bKash <alerts@bkash.example>', ''));

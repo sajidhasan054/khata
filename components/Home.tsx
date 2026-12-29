@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Board, scale } from './Board';
 import { addMonths, monthOf } from '@/lib/dates';
 import { monthLong, monthName, monthShort, takaRound, takaShort } from '@/lib/format';
-import { INVESTED, LOANS, previous, summarize, trend, UNEXPLAINED, UNEXPLAINED_CARD, UNSORTED, type MonthSummary } from '@/lib/ledger';
+import { cashBook, INVESTED, LOANS, previous, summarize, trend, UNEXPLAINED_CARD, UNSORTED, type MonthSummary } from '@/lib/ledger';
 import type { EntryFilter, Shared } from './App';
 import { needsLook } from './Check';
 
@@ -25,8 +25,10 @@ export function Home({ state, api, run, cash, month, setMonth, who, setWho, go, 
   const prevName = monthName(addMonths(month, -1));
   const versus = throughDay ? `the first ${throughDay} days of ${prevName}` : prevName;
   const left = s.income - s.spent - s.invested - s.lent + s.repaid;
+  const purse = cashBook(state.txns, month);
+  const cashy = purse.inHand > 0 || purse.taken > 0 || purse.paid > 0;
   const aside = s.invested || s.lent;
-  const name = (id: string) => (id === UNEXPLAINED ? 'Cash not explained yet' : id === UNEXPLAINED_CARD ? 'Card spending not explained yet' : id === UNSORTED ? 'Not sorted yet' : state.categories.find((c) => c.id === id)?.name ?? 'Other');
+  const name = (id: string) => (id === UNEXPLAINED_CARD ? 'Card spending not explained yet' : id === UNSORTED ? 'Not sorted yet' : state.categories.find((c) => c.id === id)?.name ?? 'Other');
 
   const ids = [...new Set([...s.byCategory.keys(), ...before.byCategory.keys()])];
   const rows = ids.map((id) => ({ id, now: s.byCategory.get(id) ?? 0, was: before.byCategory.get(id) ?? 0 })).sort((a, b) => b.now - a.now || b.was - a.was);
@@ -83,7 +85,7 @@ export function Home({ state, api, run, cash, month, setMonth, who, setWho, go, 
                   <span className="n">{name(r.id)}</span>
                   <span className="a">{takaRound(r.now)}</span>
                   <span className="bar" aria-hidden="true">
-                    <i className={r.id === UNEXPLAINED || r.id === UNEXPLAINED_CARD ? 'hatch' : ''} style={{ width: `${(Math.max(0, r.now) / max) * 100}%` }} />
+                    <i className={r.id === UNEXPLAINED_CARD ? 'hatch' : ''} style={{ width: `${(Math.max(0, r.now) / max) * 100}%` }} />
                     {r.was > 0 && <em style={{ left: `${(r.was / max) * 100}%` }} />}
                   </span>
                   <span className="w">{r.was ? `was ${takaRound(r.was)}` : 'new'}</span>
@@ -94,12 +96,18 @@ export function Home({ state, api, run, cash, month, setMonth, who, setWho, go, 
           </ul>
           {rows.some((r) => r.was > 0) && <p className="key"><i aria-hidden="true" /> The upright mark is {versus}</p>}
         </div>
-        {(held.length > 0 || s.unexplained > 0 || s.unexplainedCard > 0) && (
+        {(held.length > 0 || cashy || s.unexplainedCard > 0) && (
           <div className="page asks">
-            {s.unexplained > 0 && (
-              <div>
-                <h2>Where did {takaRound(s.unexplained)} in cash go?</h2>
-                <p>You took out {takaRound(s.withdrawn)} this month. Each cash expense you write down comes off this amount, so it is never counted twice.</p>
+            {cashy && (
+              <div className="purse">
+                <h2>Cash in hand{month < monthOf(today) ? ` at the end of ${monthName(month)}` : ''}</h2>
+                <p className="big">{takaRound(purse.inHand)}</p>
+                <dl>
+                  <dt>Taken out in {monthName(month)}</dt><dd>{takaRound(purse.taken)}</dd>
+                  {purse.received > 0 && <><dt>Received in cash</dt><dd>{takaRound(purse.received)}</dd></>}
+                  <dt>Paid in cash</dt><dd>{takaRound(purse.paid)}</dd>
+                </dl>
+                <p>Taking out cash is not spending. It counts once you write down what you paid for, such as a rickshaw or a doctor.</p>
                 <button className="btn" onClick={() => go('add')}>Add a cash expense</button>
               </div>
             )}
